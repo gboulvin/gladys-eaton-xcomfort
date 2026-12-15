@@ -1,6 +1,6 @@
 # Eaton xComfort
 
-Domotique sans fil Eaton
+Control your Eaton xComfort wireless lights, switches and room sensors from Gladys, locally, through the xComfort Bridge.
 
 ## Installation
 
@@ -10,11 +10,27 @@ Domotique sans fil Eaton
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Bridge IP address**: the local address of your xComfort Bridge (give it a fixed address in your router);
+- **Authentication key**: the key printed on the bridge label.
+
+Save, then use **Test the connection**. Everything stays on your local network: no cloud account is involved.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Once connected, the bridge devices show up in the **Discovery** tab: switching actuators (switch), dimmers (light with brightness) and rooms with a temperature sensor (temperature, humidity). Add them, then use them in dashboards and scenes.
+
+## Scenes and dashboards
+
+- **Trigger** _Bridge status changed_: fires when the bridge becomes connected or unreachable (variable `status`).
+- **Action** _Switch everything off_: switches off every xComfort light and switch that is on (output `count`).
+- **Action** _Reconnect to the bridge_: opens a new session.
+- **Widget** _xComfort bridge_: connection, device count, devices switched on, and a reconnect button.
+
+## Known limits
+
+The communication with the bridge follows the community documentation of the xComfort protocol and has not yet been validated on real hardware: please report any problem. Shutters and heating are not supported yet.
 
 ## Help
 

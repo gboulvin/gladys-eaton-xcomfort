@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Eaton xComfort integration, created from the Gladys JavaScript template.
+- Local connection to the xComfort Bridge (address and authentication key), with automatic reconnection and a "Test the connection" button.
+- Discovery and control of switching actuators, dimmers, and room temperature/humidity sensors.
+- Scene trigger "Bridge status changed", scene actions "Switch everything off" and "Reconnect to the bridge", and a dashboard widget for the bridge.
+- Documentation and manifest texts in English, French, German and Spanish, and a cover image.
+
+### Changed
+
+- The Gladys SDK is already at its latest version (0.16.1): no upgrade needed.
+
+### Removed
+
+- The template demo devices, weather example, scene trigger, scene action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-eaton-xcomfort/commits/main
