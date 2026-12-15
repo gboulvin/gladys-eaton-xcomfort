@@ -3,174 +3,232 @@
   "type": "device",
   "name": "Eaton xComfort",
   "description": {
-    "en": "Domotique sans fil Eaton",
-    "fr": "Intégration Eaton xComfort pour Gladys Assistant.",
-    "de": "Eaton xComfort-Integration für Gladys Assistant.",
-    "es": "Integración de Eaton xComfort para Gladys Assistant."
+    "en": "Control Eaton xComfort wireless lights and switches locally",
+    "fr": "Pilotez en local vos lumières et prises sans fil Eaton xComfort",
+    "de": "Eaton xComfort Funk-Licht und -Schalter lokal steuern",
+    "es": "Controle en local las luces e interruptores Eaton xComfort"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-eaton-xcomfort:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-eaton-xcomfort/main/cover.png",
   "categories": ["protocols", "lighting"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the IP address of your xComfort Bridge and its authentication key (printed on the bridge label). Everything stays on your local network.",
+        "fr": "Saisissez l'adresse IP de votre pont xComfort et sa clé d'authentification (inscrite sur l'étiquette du pont). Tout reste sur votre réseau local.",
+        "de": "Geben Sie die IP-Adresse Ihrer xComfort Bridge und ihren Authentifizierungsschlüssel ein (auf dem Etikett der Bridge). Alles bleibt in Ihrem lokalen Netzwerk.",
+        "es": "Introduzca la dirección IP de su puente xComfort y su clave de autenticación (en la etiqueta del puente). Todo permanece en su red local."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/xcomfort/",
+          "label": {
+            "en": "Home Assistant xComfort integration",
+            "fr": "Intégration xComfort de Home Assistant",
+            "de": "xComfort-Integration von Home Assistant",
+            "es": "Integración xComfort de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "bridge_ip",
+      "type": "string",
+      "label": {
+        "en": "Bridge IP address",
+        "fr": "Adresse IP du pont",
+        "de": "IP-Adresse der Bridge",
+        "es": "Dirección IP del puente"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "Local IP address of the xComfort Bridge.",
+        "fr": "Adresse IP locale du pont xComfort.",
+        "de": "Lokale IP-Adresse der xComfort Bridge.",
+        "es": "Dirección IP local del puente xComfort."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": ""
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "auth_key",
+      "type": "secret",
+      "label": {
+        "en": "Authentication key",
+        "fr": "Clé d'authentification",
+        "de": "Authentifizierungsschlüssel",
+        "es": "Clave de autenticación"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "The key printed on the bridge label.",
+        "fr": "La clé inscrite sur l'étiquette du pont.",
+        "de": "Der Schlüssel auf dem Etikett der Bridge.",
+        "es": "La clave de la etiqueta del puente."
       },
-      "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "required": true
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "bridge_status_changed",
+      "label": {
+        "en": "Bridge status changed",
+        "fr": "État du pont modifié",
+        "de": "Bridge-Status geändert",
+        "es": "Estado del puente modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The xComfort Bridge became reachable or unreachable.",
+        "fr": "Le pont xComfort est devenu joignable ou injoignable.",
+        "de": "Die xComfort Bridge ist erreichbar oder nicht mehr erreichbar.",
+        "es": "El puente xComfort pasó a ser accesible o inaccesible."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "status",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "connected",
+              "label": {
+                "en": "Connected",
+                "fr": "Connecté",
+                "de": "Verbunden",
+                "es": "Conectado"
+              }
+            },
+            {
+              "value": "disconnected",
+              "label": {
+                "en": "Unreachable",
+                "fr": "Injoignable",
+                "de": "Nicht erreichbar",
+                "es": "Inaccesible"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "status",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "switch_all_off",
+      "label": {
+        "en": "Switch everything off",
+        "fr": "Tout éteindre",
+        "de": "Alles ausschalten",
+        "es": "Apagar todo"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Switch off every xComfort light and switch that is on.",
+        "fr": "Éteint toutes les lumières et prises xComfort allumées.",
+        "de": "Schaltet alle eingeschalteten xComfort-Lichter und -Schalter aus.",
+        "es": "Apaga todas las luces e interruptores xComfort encendidos."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Devices switched off",
+            "fr": "Appareils éteints",
+            "de": "Ausgeschaltete Geräte",
+            "es": "Dispositivos apagados"
+          }
+        }
+      ]
+    },
+    {
+      "key": "reconnect_bridge",
+      "label": {
+        "en": "Reconnect to the bridge",
+        "fr": "Reconnecter le pont",
+        "de": "Bridge neu verbinden",
+        "es": "Reconectar el puente"
+      },
+      "description": {
+        "en": "Open a new session with the xComfort Bridge.",
+        "fr": "Ouvre une nouvelle session avec le pont xComfort.",
+        "de": "Öffnet eine neue Sitzung mit der xComfort Bridge.",
+        "es": "Abre una nueva sesión con el puente xComfort."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "requested",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Reconnection requested",
+            "fr": "Reconnexion demandée",
+            "de": "Neuverbindung angefordert",
+            "es": "Reconexión solicitada"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "bridge_status",
+      "label": {
+        "en": "xComfort bridge",
+        "fr": "Pont xComfort",
+        "de": "xComfort Bridge",
+        "es": "Puente xComfort"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Bridge connection, number of devices and devices switched on.",
+        "fr": "Connexion du pont, nombre d'appareils et appareils allumés.",
+        "de": "Bridge-Verbindung, Anzahl der Geräte und eingeschaltete Geräte.",
+        "es": "Conexión del puente, número de dispositivos y dispositivos encendidos."
       },
       "icon": "activity",
       "action_timeout_seconds": 15

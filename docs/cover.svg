@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b2a4a"/>
+  <rect y="400" width="800" height="134" fill="#071d35"/>
+  <!-- wireless waves around a bulb -->
+  <g fill="none" stroke="#2fa4e7" stroke-width="10" stroke-linecap="round">
+    <path d="M300 150 A130 130 0 0 1 500 150" opacity="0.35"/>
+    <path d="M325 175 A95 95 0 0 1 475 175" opacity="0.6"/>
+    <path d="M350 200 A60 60 0 0 1 450 200"/>
+  </g>
+  <circle cx="400" cy="250" r="46" fill="#ffd34d"/>
+  <rect x="378" y="292" width="44" height="26" rx="6" fill="#c7cdd4"/>
+  <rect x="384" y="318" width="32" height="10" rx="5" fill="#8a949f"/>
+  <text x="400" y="420" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Eaton xComfort</text>
+  <text x="400" y="470" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2fa4e7">Wireless home automation</text>
+</svg>
